@@ -81,7 +81,7 @@ Setting | Description | Sample Value
 `server.ssl.trust-store-type` | Optional setup for serving SSL from the application. The keystore type for the trust store. | `JKS`
 `server.port` | Optional setup for serving SSL from the application. Port for serving HTTPS. | `8443`
 
-**NOTE*** There are several properties prefixed with `spring.thymeleaf.` presented in the `application.properties` file. These values should not change. If you want the web pages to be in a different directory (thus overriding the default), change only the `spring.thymeleaf.prefix` property value.
+**NOTE:** There are several properties prefixed with `spring.thymeleaf.` set in the `application.properties` file. These values should not change. If you want the web pages to be in a different directory (thus overriding the default), change only the `spring.thymeleaf.prefix` property value.
 
 #### 2.2.2 Application Specific Settings
 
@@ -89,6 +89,17 @@ The table below shows the configuration settings for this application.
 
 Setting | Description | Sample Value
 :------ | :---------- | :-----------
+`sampleapp-saml-webview.key-store-file` | Keystore used to identify the application to the IdP. | `file:${user.home}/saml-sample.jks`
+`sampleapp-saml-webview.key-store-password` | Password for the keystore. | `changeit`
+`sampleapp-saml-webview.key-store-default-key` | Alias for the private key in the keystore. | `saml-sample`
+`sampleapp-saml-webview.key-password` | Password for the private key in the keystore. | `changeit`
+`sampleapp-saml-webview.idp-metadata-url` | URL to the IdP's metadata (part of SAML2 spec). | `http://www.testshib.org/metadata/testshib-providers.xml`
+`sampleapp-saml-webview.entity-i-d` | Entity ID for the application (part of SAML2 spec). | `com:github:argherna:spring:sp`
+`sampleapp-saml-webview.idp-discovery-url` | Optional URL to discovery service with a query parameter named `return` that is an encoded URL back to the login of your application. | `https://example.com/discovery?return=https%3A%2F%2F${HOST}%3A${server.port}%2Fsaml%2Flogin`
+`sampleapp-saml-webview.idp-discovery-response-url` | Optional URL to service provider that should only be set when the public address of the SP differs from values seen by the application server. It is rare to set this. | `https://different.example.com/app/saml/login`
+`sampleapp-saml-webview.default-i-d-p` | Optional URL to a default IDP. This will override the `idp-discovery-url` when set. | `https://example.com/myIdp`
+`sampleapp-saml-webview.role-prefix` | Application-specific setting which will scan for values of a SAML2 attribute called `isMemberOf` containing this prefix and set a role. This is completely optional and will not break the application if not found. | `urn:my-ou-prefix`
+`sampleapp-saml-webview.metadata-reload-delay-ms` |Configurable delay for reloading metadata (default is 4 hours) | `3600000`
 
 #### 2.2.3 Logger Settings
 
