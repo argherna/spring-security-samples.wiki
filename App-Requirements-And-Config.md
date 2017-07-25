@@ -106,4 +106,6 @@ Setting | Description | Sample Value
 Setting | Description | Sample Value
 :------ | :---------- | :-----------
 
+### 2.3 Configuration Scenarios
+
 
