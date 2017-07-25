@@ -70,6 +70,18 @@ The table below shows the [common properties to Spring Boot](https://docs.spring
 
 Setting | Description | Sample Value
 :------ | :---------- | :-----------
+`server.context-path` | Optional context path. Omitting would cause the application to be treated the same as Tomcat's ROOT | `/saml-sample`
+`server.ssl.key-alias` | Optional setup for serving SSL from the application. Set this if the default key in your keystore is not named 'mykey'. | `saml-sample`
+`server.ssl.key-store` | Optional setup for serving SSL from the application. Location for your private-public key pair. | `${user.home}/.keystore`
+`server.ssl.key-store-password` | Optional setup for serving SSL from the application. Password for the file specified by `server.ssl.key-store` | `changeit`
+`server.ssl.key-password` | Optional setup for serving SSL from the application. Password for the key aliased by `server.ssl.key-alias` | `changeit`
+`server.ssl.key-store-type` | Optional setup for serving SSL from the application. The keystore type. | `JKS`
+`server.ssl.trust-store` | Optional setup for serving SSL from the application. Location of your trust store. |  `${user.home}/saml-sample.jks`
+`server.ssl.trust-store-password` | Optional setup for serving SSL from the application. Password for the trust store. | `changeit`
+`server.ssl.trust-store-type` | Optional setup for serving SSL from the application. The keystore type for the trust store. | `JKS`
+`server.port` | Optional setup for serving SSL from the application. Port for serving HTTPS. | `8443`
+
+**NOTE*** There are several properties prefixed with `spring.thymeleaf.` presented in the `application.properties` file. These values should not change. If you want the web pages to be in a different directory (thus overriding the default), change only the `spring.thymeleaf.prefix` property value.
 
 #### 2.2.2 Application Specific Settings
 
