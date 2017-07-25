@@ -1,3 +1,5 @@
-Welcome to the spring-security-samples wiki!
+## Welcome to the spring-security-samples wiki!
 
-- [[TestShib.org Setup|Test-Shib-Setup]]
+- SAML Sample
+  - [[Application Requirements and Configuration|App-Requirements-And-Config]]
+  - [[TestShib.org Setup|Test-Shib-Setup]]
