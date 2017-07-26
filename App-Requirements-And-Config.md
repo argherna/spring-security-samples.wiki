@@ -68,7 +68,7 @@ The sections below explain the properties you can set along with a sample value.
 
 When editing your properties file, please follow these guidelines.
 
-- Use ' = ' as the property name-value separator.
+- Use ' = ' (a space, an equals-sign, and a space) as the property name-value separator.
 - Line up property name-value separators so that they are all in the same column.
 - Continue lines whose values extend further than 80 characters on the following line under the beginning of the value column.
 - Application specific properties follow the convention where CamelCased words in Java code (such as configuration classes) are separated by '-' and are all in lower-case meaning 'CamelCase' becomes 'camel-case'.
