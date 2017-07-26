@@ -3,5 +3,5 @@
     * [[Keystores|Keystores]]
     * [[Editing App Props|Edit-App-Props]]
   * SAML Sample
-    * [[App Config|App-Config]]
+    * [[App Config|SAML-Webview-App-Config]]
     * [[TestShib.org Setup|Test-Shib-Setup]]
