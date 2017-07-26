@@ -70,7 +70,7 @@ The table below shows the [common properties to Spring Boot](https://docs.spring
 
 Setting | Description | Sample Value
 :------ | :---------- | :-----------
-`server.context-path` | Optional context path. Omitting would cause the application to be treated the same as Tomcat's ROOT | `/saml-sample`
+`server.context-path` | Optional context path. Omitting would cause the application to be treated the same as Tomcat's ROOT | `/saml-webview`
 `server.ssl.key-alias` | Optional setup for serving SSL from the application. Set this if the default key in your keystore is not named 'mykey'. | `saml-sample`
 `server.ssl.key-store` | Optional setup for serving SSL from the application. Location for your private-public key pair. | `${user.home}/.keystore`
 `server.ssl.key-store-password` | Optional setup for serving SSL from the application. Password for the file specified by `server.ssl.key-store` | `changeit`
@@ -103,9 +103,19 @@ Setting | Description | Sample Value
 
 #### 2.2.3 Logger Settings
 
+The table below shows the recommended logger settings. These are [common properties to Spring Boot](https://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html) but with recommended values for this sample application.
+
 Setting | Description | Sample Value
 :------ | :---------- | :-----------
+`logging.file` | File name for the log file | `spring-security-saml-sample.log`
+`logging.path` | Directory to store log files in | `${user.dir}/logs`
 
-### 2.3 Configuration Scenarios
+Individual loggers can be tuned to a specific level. Prefix all logger names with `logging.level.` and use the logger name given below.
 
-
+Logger Name | Description | Recommended Value
+:---------- | :---------- | :----------------
+`com.github.argherna` | Base logger for this sample application | `debug`
+`org.springframework` | Base logger for the Spring framework; can be 'noisy' | `warn`
+`org.springframework.security.saml` | Base logger for the Spring Security SAML library | `info`
+`org.opensaml` | Base logger for the underlying OpenSAML library; can be 'noisy' but useful during setup | `warn` after setup, `debug` during setup
+`PROTOCOL_MESSAGE` | Emits message protocol events | `debug` for demo, `info` otherwise
