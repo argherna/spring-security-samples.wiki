@@ -64,6 +64,16 @@ This file is embedded in the jar for this application so I would recommend that 
 
 The sections below explain the properties you can set along with a sample value.
 
+#### 2.2.0 Editing Guide
+
+When editing your properties file, please follow these guidelines.
+
+- Use ' = ' as the property name-value separator.
+- Line up property name-value separators so that they are all in the same column.
+- Continue lines whose values extend further than 80 characters on the following line under the beginning of the value column.
+- Application specific properties follow the convention where CamelCased words in Java code (such as configuration classes) are separated by '-' and are all in lower-case meaning 'CamelCase' becomes 'camel-case'.
+- Since a properties file in the `config/` directory will override the properties file contained in the jar, unset properties should have an empty value. That is, if you want to make sure 'foo.prop' does not have a value, set 'foo.prop = '. Otherwise, unexpected results may occur.
+
 #### 2.2.1 Common Application Properties
 
 The table below shows the [common properties to Spring Boot](https://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html) that can be set to configure the application server.
