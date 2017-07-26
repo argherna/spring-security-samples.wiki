@@ -13,5 +13,5 @@ All projects in this repository require:
   * [[Keystores|Keystores]]
   * [[Editing Application Properties|Edit-App-Props]]
 * SAML Sample
-  * [[Application Requirements and Configuration|App-Requirements-And-Config]]
+  * [[Application Configuration|App-Config]]
   * [[TestShib.org Setup|Test-Shib-Setup]]
