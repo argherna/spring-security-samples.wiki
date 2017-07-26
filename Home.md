@@ -1,6 +1,6 @@
 ## Welcome to the spring-security-samples wiki!
 
-- Basic Configuration Instructions
+* Basic Configuration Instructions
   - [[Keystores|Keystores]]
   - [[Editing Application Properties|Edit-App-Props]]
 - SAML Sample
