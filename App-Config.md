@@ -1,19 +1,14 @@
-## 1 Requirements
+## Configuration
 
-* Java 8
-* [Maven 3.3.x](http://maven.apache.org)
-
-## 2 Configuration
-
-### 2.1 Dependencies
+### 1 Dependencies
 
 The SAML Sample needs JKS keystores. If you are using a web server to handle SSL, then you will only need 1 otherwise you need at least 2. Please see the [[Keystores|Keystores]] page for instructions.
 
-### 2.2 Application Properties
+### 2 Application Properties
 
 Please see [[Editing Application Properties|Edit-App-Props]] for general instructions regarding editing and the location of the `application.properties` file, and the common Spring Boot properties set across all applications.
 
-#### 2.2.1 Application Specific Settings
+#### 2.1 Application Specific Settings
 
 The table below shows the configuration settings for this application.
 
@@ -31,7 +26,7 @@ Setting | Description | Sample Value
 `sampleapp-saml-webview.role-prefix` | Application-specific setting which will scan for values of a SAML2 attribute called `isMemberOf` containing this prefix and set a role. This is completely optional and will not break the application if not found. | `urn:my-ou-prefix`
 `sampleapp-saml-webview.metadata-reload-delay-ms` |Configurable delay for reloading metadata (default is 4 hours) | `3600000`
 
-#### 2.2.3 Logger Settings
+#### 2.2 Logger Settings
 
 The table below shows the recommended logger settings. These are [common properties to Spring Boot](https://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html) but with recommended values for this sample application.
 
