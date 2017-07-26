@@ -1,12 +1,10 @@
-## 1 Overview
+## 1 Application Properties
 
-## 2 Application Properties
+The applications are [Spring Boot](https://projects.spring.io/spring-boot/) applications, so you can configure them with just 1 file: `application.properties`, which is an ordinary [Java properties file](https://docs.oracle.com/javase/8/docs/api/java/util/Properties.html#load-java.io.Reader-) with the added feature of expanding [system properties](https://docs.oracle.com/javase/8/docs/api/java/lang/System.html#getProperties--), environment variables and referencing properties in the file through [`${property.name}` expansions](https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-external-config.html).
 
-This is a [Spring Boot](https://projects.spring.io/spring-boot/) project, so you can configure this application with just 1 file: `application.properties`, which is an ordinary [Java properties file](https://docs.oracle.com/javase/8/docs/api/java/util/Properties.html#load-java.io.Reader-) with the added feature of expanding [system properties](https://docs.oracle.com/javase/8/docs/api/java/lang/System.html#getProperties--), environment variables and referencing properties in the file through [`${property.name}` expansions](https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-external-config.html).
+Each file is embedded in the jar for this application so I would recommend that you either edit that copy and rebuild or start your own and place it in the `config` directory of the unpacked archive. The latter is preferred to the former.
 
-This file is embedded in the jar for this application so I would recommend that you either edit that copy and rebuild or start your own and place it in the `config` directory of the unpacked archive. The latter is preferred to the former.
-
-### 2.1 Editing Guide
+### 1.1 Editing Guide
 
 When editing your properties file, please follow these guidelines.
 
@@ -16,7 +14,7 @@ When editing your properties file, please follow these guidelines.
 - Application specific properties follow the convention where CamelCased words in Java code (such as configuration classes) are separated by '-' and are all in lower-case meaning 'CamelCase' becomes 'camel-case'.
 - Since a properties file in the `config/` directory will override the properties file contained in the jar, unset properties should have an empty value. That is, if you want to make sure 'foo.prop' does not have a value, set 'foo.prop = '. Otherwise, unexpected results may occur.
 
-### 2.2 Common Application Properties
+### 1.2 Common Application Properties
 
 The table below shows the [common properties to Spring Boot](https://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html) that can be set to configure the application server.
 
