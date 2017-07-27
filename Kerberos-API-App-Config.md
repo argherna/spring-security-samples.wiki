@@ -23,7 +23,7 @@ If you are not using your machine's default Kerberos configuration, set the `jav
 
 If you want to capture debug output from the JVM's Kerberos and JGSS subsystems, set the `sun.security.jgss.debug` and `sun.security.krb5.debug` system properties to `true` on the command line or in the launcher script.
 
-#### 2.2 Logger Settings
+#### 2.3 Logger Settings
 
 The table below shows the recommended logger settings. These are [common properties to Spring Boot](https://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html) but with recommended values for this sample application.
 
