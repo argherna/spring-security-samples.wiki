@@ -15,3 +15,4 @@ All projects in this repository require:
 * SAML Webview Sample
   * [[Application Configuration|SAML-Webview-App-Config]]
   * [[TestShib.org Setup|Test-Shib-Setup]]
+* [[Kerberos API Sample Configuration|Kerberos-API-App-Config]]
