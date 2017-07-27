@@ -26,7 +26,7 @@ Setting | Description | Sample Value
 `server.ssl.key-store-password` | Optional setup for serving SSL from the application. Password for the file specified by `server.ssl.key-store` | `changeit`
 `server.ssl.key-password` | Optional setup for serving SSL from the application. Password for the key aliased by `server.ssl.key-alias` | `changeit`
 `server.ssl.key-store-type` | Optional setup for serving SSL from the application. The keystore type. | `JKS`
-`server.ssl.trust-store` | Optional setup for serving SSL from the application. Location of your trust store. |  `${user.home}/sprint-security-samples.jks`
+`server.ssl.trust-store` | Optional setup for serving SSL from the application. Location of your trust store. |  `${user.home}/spring-security-samples.jks`
 `server.ssl.trust-store-password` | Optional setup for serving SSL from the application. Password for the trust store. | `changeit`
 `server.ssl.trust-store-type` | Optional setup for serving SSL from the application. The keystore type for the trust store. | `JKS`
 `server.port` | Optional setup for serving SSL from the application. Port for serving HTTPS. | `8443`
