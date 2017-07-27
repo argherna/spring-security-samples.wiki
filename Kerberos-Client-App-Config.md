@@ -28,7 +28,7 @@ The table below shows the recommended logger settings. These are [common propert
 
 Setting | Description | Sample Value
 :------ | :---------- | :-----------
-`logging.file` | File name for the log file | `spring-security-kerberos-api-sample.log`
+`logging.file` | File name for the log file | `spring-security-kerberos-client-sample.log`
 `logging.path` | Directory to store log files in | `${user.dir}/logs`
 
 Individual loggers can be tuned to a specific level. Prefix all logger names with `logging.level.` and use the logger name given below.
