@@ -17,3 +17,4 @@ All projects in this repository require:
   * [[TestShib.org Setup|Test-Shib-Setup]]
 * [[Kerberos API Sample Configuration|Kerberos-API-App-Config]]
 * [[Kerberos Client Sample Configuration|Kerberos-Client-App-Config]]
+* [[Kerberos Webview Sample Configuration|Kerberos-Webview-App-Config]]
