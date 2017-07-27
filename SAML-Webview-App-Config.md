@@ -44,3 +44,117 @@ Logger Name | Description | Recommended Value
 `org.springframework.security.saml` | Base logger for the Spring Security SAML library | `info`
 `org.opensaml` | Base logger for the underlying OpenSAML library; can be 'noisy' but useful during setup | `warn` after setup, `debug` during setup
 `PROTOCOL_MESSAGE` | Emits message protocol events | `debug` for demo, `info` otherwise
+
+### 3 Configuration Quick Start
+
+#### 3.1 Configure Application to use IdP Discovery
+
+Set the following application properties:
+
+```INI
+# Application keystore (just an example; your's would be different)
+#
+sampleapp-saml-webview.key-store-file             = file:${user.home}\
+                                                    /spring-security-samples.jks
+sampleapp-saml-webview.key-store-password         = changeit
+sampleapp-saml-webview.key-store-default-key      = spring-security-samples
+sampleapp-saml-webview.key-password               = changeit
+
+# Discovery and metadata settings
+#
+
+# Url of metadata file.
+#
+sampleapp-saml-webview.idp-metadata-url           = http://some.idp.com\
+                                                    /metadata/metadata.xml
+
+# Entity ID. Values vary depending on your organization.
+#
+sampleapp-saml-webview.entity-i-d                 = com:github:argherna:spring\
+                                                    :sp
+
+# URL of IDP Discovery service. NOTE: this should include a return Url 
+# parameter that is url-encoded.
+#
+sampleapp-saml-webview.idp-discovery-url          = http://some.idp.com\
+                                                    /discovery?return=\
+                                                    https%3A%2F%2Fmy-host.com\
+                                                    %3A${server.port}%2Fsaml\
+                                                    %2Flogin
+
+# When set our local IDP Discovery implementation will send response back 
+# to Service Provider on this address. Value should be set in situations 
+# when public address of the SP differs from values seen by the application sever.
+#
+sampleapp-saml-webview.idp-discovery-response-url = 
+
+# The default IDP (overrides discovery)
+#
+sampleapp-saml-webview.default-i-d-p              = 
+
+# Application configuration. This application looks for a role in the 
+# 'isMemberOf' SAML2 attribute and if found, applies it to setting a role. This
+# is just an example and while setting this parameter is required, it is not 
+# required that your SAML2 installation have an 'isMemberOf' attribute 
+# available since a default role will be set.
+#
+sampleapp-saml-webview.role-prefix                = changeme
+
+# Configurable delay for reloading metadata (leave blank for default of 4 hours)
+#
+sampleapp-saml-webview.metadata-reload-delay-ms   = 3600000
+```
+
+#### 3.2 Configure Application to use a Default IdP
+
+Set the following application properties:
+
+```INI
+# Application keystore (just an example; your's would be different)
+#
+sampleapp-saml-webview.key-store-file             = file:${user.home}\
+                                                    /spring-security-samples.jks
+sampleapp-saml-webview.key-store-password         = changeit
+sampleapp-saml-webview.key-store-default-key      = spring-security-samples
+sampleapp-saml-webview.key-password               = changeit
+
+# Discovery and metadata settings
+#
+
+# Url of metadata file.
+#
+sampleapp-saml-webview.idp-metadata-url           = http://some.idp.com\
+                                                    /metadata/metadata.xml
+
+# Entity ID. Values vary depending on your organization.
+#
+sampleapp-saml-webview.entity-i-d                 = com:github:argherna:spring\
+                                                    :sp
+
+# URL of IDP Discovery service. NOTE: this should include a return Url 
+# parameter that is url-encoded.
+#
+sampleapp-saml-webview.idp-discovery-url          = 
+
+# When set our local IDP Discovery implementation will send response back 
+# to Service Provider on this address. Value should be set in situations 
+# when public address of the SP differs from values seen by the application sever.
+#
+sampleapp-saml-webview.idp-discovery-response-url = 
+
+# The default IDP (overrides discovery; value will vary depending on your IdP)
+#
+sampleapp-saml-webview.default-i-d-p              = urn:com:idp:my-default
+
+# Application configuration. This application looks for a role in the 
+# 'isMemberOf' SAML2 attribute and if found, applies it to setting a role. This
+# is just an example and while setting this parameter is required, it is not 
+# required that your SAML2 installation have an 'isMemberOf' attribute 
+# available since a default role will be set.
+#
+sampleapp-saml-webview.role-prefix                = changeme
+
+# Configurable delay for reloading metadata (leave blank for default of 4 hours)
+#
+sampleapp-saml-webview.metadata-reload-delay-ms   = 3600000
+```
